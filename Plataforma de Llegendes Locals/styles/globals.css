@@ -1,0 +1,351 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  --background: #FAF8F5; /* Blanc os */
+  --foreground: #3E4E3F; /* Verd fosc */
+  --card: #ffffff;
+  --card-foreground: #3E4E3F;
+  --popover: #ffffff;
+  --popover-foreground: #3E4E3F;
+  --primary: #3E4E3F; /* Verd fosc */
+  --primary-foreground: #FAF8F5;
+  --secondary: #6B4C3B; /* Marró natural */
+  --secondary-foreground: #FAF8F5;
+  --muted: #F5F3F0;
+  --muted-foreground: #6B7280;
+  --accent: #6B4C3B;
+  --accent-foreground: #FAF8F5;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(62, 78, 63, 0.15);
+  --input: transparent;
+  --input-background: #ffffff;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #3E4E3F;
+  --chart-1: #3E4E3F;
+  --chart-2: #6B4C3B;
+  --chart-3: #8B9D8C;
+  --chart-4: #F4E8C8;
+  --chart-5: #2D3A2E;
+  --radius: 12px;
+  --sidebar: #FAF8F5;
+  --sidebar-foreground: #3E4E3F;
+  --sidebar-primary: #3E4E3F;
+  --sidebar-primary-foreground: #FAF8F5;
+  --sidebar-accent: #F5F3F0;
+  --sidebar-accent-foreground: #3E4E3F;
+  --sidebar-border: rgba(62, 78, 63, 0.15);
+  --sidebar-ring: #3E4E3F;
+
+  /* Typography variables */
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+.dark {
+  --background: #1A1F1A;
+  --foreground: #FAF8F5;
+  --card: #222922;
+  --card-foreground: #FAF8F5;
+  --popover: #222922;
+  --popover-foreground: #FAF8F5;
+  --primary: #7FB07F;
+  --primary-foreground: #1A1F1A;
+  --secondary: #6B4C3B;
+  --secondary-foreground: #1A1F1A;
+  --muted: #2D3A2E;
+  --muted-foreground: #9CA3AF;
+  --accent: #6B4C3B;
+  --accent-foreground: #1A1F1A;
+  --border: rgba(127, 176, 127, 0.15);
+  --input: #2D3A2E;
+  --ring: #7FB07F;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    touch-action: manipulation;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* iPhone 14 viewport (390×844) */
+  html, body {
+    height: 100vh;
+    width: 100vw;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  #root {
+    height: 100vh;
+    width: 100vw;
+  }
+}
+
+/**
+ * Mobile-first typography
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--primary);
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--primary);
+    }
+
+    h3 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--primary);
+    }
+
+    h4 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--primary);
+    }
+
+    p {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--foreground);
+    }
+
+    label {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    button {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    input {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+  }
+}
+
+/* iPhone 14 app container (390×844) */
+.mobile-app {
+  height: 100vh;
+  width: 100vw;
+  max-width: 390px;
+  max-height: 844px;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  position: relative;
+  background: var(--background);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+/* Screen container */
+.screen {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 80px; /* Space for bottom nav */
+}
+
+.screen-full {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Bottom navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 390px;
+  height: 80px;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 16px;
+  z-index: 50;
+}
+
+/* Targetes estil Pallars */
+.pallars-card {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin: 8px 16px;
+  box-shadow: 0 2px 12px rgba(62, 78, 63, 0.1);
+  border: 1px solid var(--border);
+}
+
+/* Botons estil Pallars */
+.pallars-button {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: none;
+  border-radius: 24px; /* Més rodons */
+  padding: 12px 24px;
+  font-weight: 500;
+  font-size: 16px;
+  min-height: 48px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 3px 8px rgba(62, 78, 63, 0.2);
+}
+
+.pallars-button:hover {
+  background: var(--primary);
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(62, 78, 63, 0.3);
+}
+
+.pallars-button.secondary {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  box-shadow: 0 3px 8px rgba(107, 76, 59, 0.2);
+}
+
+.pallars-button.outline {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  box-shadow: none;
+}
+
+/* Custom utilities */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* Touch-friendly sizing */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Animacions de càrrega */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+/* Safe area handling */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .bottom-nav {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  .screen {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Pallars brand colors helpers */
+.bg-pallars-green { background-color: #3E4E3F; }
+.bg-pallars-brown { background-color: #6B4C3B; }
+.bg-pallars-cream { background-color: #FAF8F5; }
+.text-pallars-green { color: #3E4E3F; }
+.text-pallars-brown { color: #6B4C3B; }
+.text-pallars-cream { color: #FAF8F5; }
